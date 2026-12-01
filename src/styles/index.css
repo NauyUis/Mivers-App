@@ -1,0 +1,74 @@
+/* The base look: calm like a notepad, light or dark like the phone. */
+:root {
+  color-scheme: light dark;
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --text: #1f1d1a;
+  --muted: #6b665e;
+  --line: #e2dfd8;
+  --accent: #4d47c3;
+  --accent-text: #ffffff;
+  --accent-soft: #e9e7fb;
+  --ok: #1d6f46;
+  --ok-soft: #e1f2e8;
+  --wait: #7f5300;
+  --wait-soft: #fbefd6;
+  --error: #b3261e;
+  --error-soft: #fbe6e4;
+  --radius: 14px;
+
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121216;
+    --surface: #1c1c22;
+    --text: #ececf0;
+    --muted: #a09eaa;
+    --line: #2e2d36;
+    --accent: #8f89ff;
+    --accent-text: #15142e;
+    --accent-soft: #2a2850;
+    --ok: #74d6a2;
+    --ok-soft: #16301f;
+    --wait: #f0c065;
+    --wait-soft: #382c12;
+    --error: #ff8a80;
+    --error-soft: #3b1b19;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+body {
+  min-height: 100dvh;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
