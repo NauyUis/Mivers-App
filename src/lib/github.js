@@ -101,6 +101,16 @@ export async function testConnection(key) {
   if (!response.ok) throw new GitHubError(explain(response.status), response.status)
 }
 
+// Reads one file from the vault on GitHub, as text. Only reads; never changes anything.
+export async function readVaultFile(key, path) {
+  const encoded = path.split('/').map(encodeURIComponent).join('/')
+  const response = await call(key, `/repos/${OWNER}/${REPO}/contents/${encoded}`)
+  if (response.status === 404) throw new GitHubError('Your vault has no Now file yet. Ask Claude to refresh your page.', 404)
+  if (!response.ok) throw new GitHubError(explain(response.status), response.status)
+  const file = await response.json()
+  return decode(file.content)
+}
+
 // Adds capture lines to that day's note, creating the note if it's the first today.
 export async function appendToDayNote(key, day, lines) {
   const path = `/repos/${OWNER}/${REPO}/contents/${dayNotePath(day).split('/').map(encodeURIComponent).join('/')}`

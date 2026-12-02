@@ -1,8 +1,45 @@
 /* The frame */
 .app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
   max-width: 560px;
   margin: 0 auto;
-  padding: calc(env(safe-area-inset-top) + 8px) 16px calc(env(safe-area-inset-bottom) + 32px);
+  padding: calc(env(safe-area-inset-top) + 8px) 16px 0;
+}
+
+.screen {
+  flex: 1;
+  padding-bottom: 24px;
+}
+
+/* The tabs at the bottom */
+.tabbar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  margin: 0 -16px;
+  padding: 4px 8px calc(env(safe-area-inset-bottom) + 4px);
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.tab {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  gap: 2px;
+  min-height: 52px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab-on {
+  color: var(--accent);
 }
 
 .topbar {
@@ -290,4 +327,156 @@
   clip: rect(0 0 0 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* Now */
+.now-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -6px 2px 4px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.small-button {
+  min-height: 36px;
+  font-size: 0.85rem;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 22px 2px 8px;
+}
+
+.section-head .list-title {
+  margin: 0;
+  flex: none;
+}
+
+.section-count {
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-align: right;
+}
+
+.card {
+  padding: 2px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.rows:last-child .row:last-child {
+  border-bottom: none;
+}
+
+.tick {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1.5px solid var(--muted);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--accent-text);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.row-done .tick {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.row-text {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.row-done .row-text {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.row-note {
+  flex: none;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.age {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+.age-old {
+  background: var(--wait-soft);
+  color: var(--wait);
+}
+
+.when {
+  flex: 0 0 34%;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.group-title {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.more {
+  width: 100%;
+  min-height: 44px;
+  border: none;
+  border-top: 1px solid var(--line);
+  background: none;
+  color: var(--accent);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.card-empty {
+  margin: 12px 0;
+}
+
+.goals-line {
+  margin: 26px 2px -12px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.goals-line.over {
+  color: var(--wait);
+  font-weight: 650;
 }
