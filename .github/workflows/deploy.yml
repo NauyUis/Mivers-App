@@ -3,7 +3,7 @@ name: Put Mivers online
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   workflow_dispatch:
 
 permissions:
