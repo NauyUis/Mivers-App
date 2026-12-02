@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from 'react'
 import { getKey } from '../lib/github.js'
 import { addCapture, dayOf, loadCaptures, sendWaiting, subscribe, timeOf } from '../lib/queue.js'
 
-const KINDS = ['To-do', 'Idea', 'Note']
+// Work lines get sealed into the work project at `process inbox`, never mixed with personal notes.
+const KINDS = ['To-do', 'Idea', 'Note', 'Work']
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 function shortDay(iso) {
@@ -90,7 +91,9 @@ export default function Capture({ onOpenSettings }) {
       <button type="button" className="save" onClick={save} disabled={!text.trim()}>
         Save
       </button>
-      <p className="reminder">No feelings, names, or IDs: this goes to GitHub. Feelings go to Discord.</p>
+      <p className="reminder">
+        Work and personal both welcome. No full names, IDs, or passwords: this goes to GitHub. Feelings → Discord.
+      </p>
 
       {!connected && waiting > 0 && (
         <p className="status status-wait">
