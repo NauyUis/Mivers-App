@@ -57,7 +57,7 @@ export default function Settings() {
             type="password"
             value={key}
             onChange={(event) => setKeyText(event.target.value)}
-            placeholder="github_pat_…"
+            placeholder="Paste your key here"
             autoComplete="off"
             autoCapitalize="none"
             autoCorrect="off"
