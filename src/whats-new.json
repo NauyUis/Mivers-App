@@ -1,0 +1,35 @@
+[
+  {
+    "version": "0.6",
+    "date": "2026-12-07",
+    "changes": [
+      "Ship check: every update is tested before it goes live",
+      "What's new: this list, with the app's version"
+    ]
+  },
+  {
+    "version": "0.5",
+    "date": "2026-12-03",
+    "changes": ["Now screen: Top 3, coming up and my to-dos, which I can tick done"]
+  },
+  {
+    "version": "0.4",
+    "date": "2026-12-03",
+    "changes": ["The empty key box says \"Paste your key here\""]
+  },
+  {
+    "version": "0.3",
+    "date": "2026-12-03",
+    "changes": ["Live on GitHub Pages, on my home screen with the planet icon"]
+  },
+  {
+    "version": "0.2",
+    "date": "2026-12-02",
+    "changes": ["A Work button, and a clearer reminder under the box"]
+  },
+  {
+    "version": "0.1",
+    "date": "2026-12-02",
+    "changes": ["Capture and Settings: send thoughts to my vault, even with no signal"]
+  }
+]

@@ -1,6 +1,14 @@
 import { useState } from 'react'
 import { VAULT_LABEL, getKey, removeKey, setKey, testConnection } from '../lib/github.js'
 import { loadCaptures, sendWaiting } from '../lib/queue.js'
+import whatsNew from '../whats-new.json'
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+function shortDate(day) {
+  const [, m, d] = day.split('-').map(Number)
+  return `${d} ${MONTHS[m - 1]}`
+}
 
 export default function Settings() {
   const [key, setKeyText] = useState(getKey)
@@ -80,6 +88,24 @@ export default function Settings() {
       </div>
 
       <p className="muted small">Lost this phone? Delete the key on GitHub, and nothing can reach your vault.</p>
+
+      <div className="panel whats-new">
+        <h2 className="panel-title">What's new · Mivers v{whatsNew[0].version}</h2>
+        <ul className="news">
+          {whatsNew.slice(0, 5).map((entry) => (
+            <li key={entry.version}>
+              <span className="news-meta">
+                v{entry.version} · {shortDate(entry.date)}
+              </span>
+              {entry.changes.map((change) => (
+                <span key={change} className="news-line">
+                  {change}
+                </span>
+              ))}
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   )
 }

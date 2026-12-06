@@ -25,6 +25,12 @@ My own app, and the front door to Mivers. Two screens, as tabs:
 - The app never changes a note itself: ticks travel through the inbox, and the PC vault stays the one place notes change.
 - The GitHub key stays on the phone. Lost the phone? Delete the key on GitHub.
 
+## Ship check (built means seen)
+- Every change ships with a What's new entry in `src/whats-new.json` (newest first, plain words) and the matching version in `package.json`. The tests check that they match.
+- `npm test` runs on the PC first, and again on GitHub before every publish: if any test fails, nothing goes live and the phone keeps the last good version.
+- Tests live in `test/`, with a pretend GitHub, so no real key is ever used.
+
 ## Run it on the PC
 - The app: `npm run dev`
+- The tests: `npm test`
 - The Now file: `node tools/make-now.mjs <vault folder>`
