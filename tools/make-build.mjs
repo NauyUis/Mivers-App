@@ -103,11 +103,12 @@ const collected = tableUnder(skillsText, '✅ Collected').map(([name, what, leve
   status: 'live',
   detail: [plain(level ?? ''), since ? `since ${plain(since)}` : ''].filter(Boolean).join(' · '),
 }))
-const wishes = tableUnder(skillsText, '🔒 Wishes').map(([name, what]) => ({
+// A wish's status comes from its optional Status column (💤 later by default, 🟡 next once promoted).
+const wishes = tableUnder(skillsText, '🔒 Wishes').map(([name, what, , cell]) => ({
   id: idOf('skill', name),
   title: plain(name),
   what: plain(what ?? ''),
-  status: 'later',
+  status: cell ? status(cell).status : 'later',
   detail: 'wish',
 }))
 

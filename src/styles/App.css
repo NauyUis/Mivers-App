@@ -763,3 +763,68 @@
   color: var(--muted);
   font-size: 0.85rem;
 }
+
+/* Steering the build from the phone: promote, retire, add an idea */
+.part-button {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.part-sync {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.part-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.act {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.act-main {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.act-quiet {
+  color: var(--muted);
+}
+
+.add-button {
+  margin-top: 10px;
+  border-top: none;
+  text-align: center;
+}
+
+.add-idea {
+  margin-top: 14px;
+  padding: 14px;
+}
+
+.add-idea .field input {
+  margin-bottom: 4px;
+}
+
+.secondary.quiet {
+  color: var(--muted);
+}

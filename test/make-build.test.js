@@ -44,10 +44,11 @@ function pretendVault(extra = {}) {
       '|---|---|---|---|---|',
       '| `weekly-review` | looks back | Lv 1 | 2026-12-07 | |',
       '',
-      '## 🔒 Wishes · 1',
-      '| Skill | What it would do | Its steps live today in |',
-      '|---|---|---|',
-      '| `plan-my-day` | picks today | Planner module |',
+      '## 🔒 Wishes · 2',
+      '| Skill | What it would do | Its steps live today in | Status |',
+      '|---|---|---|---|',
+      '| `plan-my-day` | picks today | Planner module | 🟡 |',
+      '| `whats-up` | tells me what matters | Planner module | 💤 |',
     ].join('\n'),
     'system/Changelog.md': [
       '# Changelog',
@@ -75,7 +76,7 @@ function run(vault) {
 test('it counts what is live, building, and collected', () => {
   const build = run(pretendVault())
   assert.deepEqual(build.summary.modules, { live: 2, building: 1, total: 5 })
-  assert.deepEqual(build.summary.skills, { collected: 1, total: 2 })
+  assert.deepEqual(build.summary.skills, { collected: 1, total: 3 })
   assert.equal(build.summary.app.live, 1)
   assert.equal(build.summary.app.total, 3)
   assert.match(build.summary.app.version, /^\d+\.\d+$/, 'the version is a plain number, so the screen can add its own "v"')
@@ -92,7 +93,13 @@ test('statuses come from the emoji, with the rest as detail', () => {
 
 test('what is next lists building first, then next', () => {
   const next = run(pretendVault()).next.map((item) => `${item.status}: ${item.title}`)
-  assert.deepEqual(next, ['building: Build tab', 'building: 15. My own app', 'next: 7. Health & habits'])
+  assert.deepEqual(next, ['building: Build tab', 'building: 15. My own app', 'next: 7. Health & habits', 'next: plan-my-day'])
+})
+
+test('a wish takes its status from the Status column, and is later without one', () => {
+  const skills = run(pretendVault()).map.find((group) => group.id === 'skills').items
+  assert.equal(skills.find((item) => item.title === 'plan-my-day').status, 'next')
+  assert.equal(skills.find((item) => item.title === 'whats-up').status, 'later')
 })
 
 test('the timeline mixes the Changelog and What\'s new, newest first, each with its part', () => {

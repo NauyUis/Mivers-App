@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.8",
+    "date": "2026-12-08",
+    "changes": [
+      "Steer the build from my phone: tap a part to promote it or retire it",
+      "Add an idea: it joins Mivers as Later once the vault has it"
+    ]
+  },
+  {
     "version": "0.7",
     "date": "2026-12-08",
     "changes": [
