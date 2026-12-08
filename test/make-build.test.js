@@ -78,6 +78,7 @@ test('it counts what is live, building, and collected', () => {
   assert.deepEqual(build.summary.skills, { collected: 1, total: 2 })
   assert.equal(build.summary.app.live, 1)
   assert.equal(build.summary.app.total, 3)
+  assert.match(build.summary.app.version, /^\d+\.\d+$/, 'the version is a plain number, so the screen can add its own "v"')
 })
 
 test('statuses come from the emoji, with the rest as detail', () => {
@@ -96,8 +97,9 @@ test('what is next lists building first, then next', () => {
 
 test('the timeline mixes the Changelog and What\'s new, newest first, each with its part', () => {
   const timeline = run(pretendVault()).timeline
-  assert.equal(timeline[0].title, 'Law 13: Built means seen')
-  assert.equal(timeline[0].part, 'Rules')
+  const law = timeline.find((item) => item.title === 'Law 13: Built means seen')
+  assert.equal(law.part, 'Rules')
+  assert.equal(timeline.find((item) => item.title.startsWith('Module 15')).part, 'App')
   assert.ok(timeline.some((item) => item.part === 'App' && item.version.startsWith('app v')))
   for (let i = 1; i < timeline.length; i++) assert.ok(timeline[i - 1].date >= timeline[i].date)
 })

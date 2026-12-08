@@ -1,14 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
+import { updatedLabel } from '../lib/format.js'
 import { loadNow, loadPending, refreshNow, toggleDone } from '../lib/vault.js'
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const PREVIEW = 2 // items shown from each group before "Show all", so every group (like Waiting) stays visible
-const pad = (n) => String(n).padStart(2, '0')
-
-function updatedLabel(iso) {
-  const date = new Date(iso)
-  return `Updated ${date.getDate()} ${MONTHS[date.getMonth()]}, ${pad(date.getHours())}:${pad(date.getMinutes())}`
-}
 
 // Whole days from a YYYY-MM-DD date until today.
 function daysSince(day) {

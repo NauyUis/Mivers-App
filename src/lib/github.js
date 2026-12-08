@@ -102,10 +102,10 @@ export async function testConnection(key) {
 }
 
 // Reads one file from the vault on GitHub, as text. Only reads; never changes anything.
-export async function readVaultFile(key, path) {
+export async function readVaultFile(key, path, missing = "This file isn't in your vault yet. Ask Claude to refresh your page.") {
   const encoded = path.split('/').map(encodeURIComponent).join('/')
   const response = await call(key, `/repos/${OWNER}/${REPO}/contents/${encoded}`)
-  if (response.status === 404) throw new GitHubError('Your vault has no Now file yet. Ask Claude to refresh your page.', 404)
+  if (response.status === 404) throw new GitHubError(missing, 404)
   if (!response.ok) throw new GitHubError(explain(response.status), response.status)
   const file = await response.json()
   return decode(file.content)

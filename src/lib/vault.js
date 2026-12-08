@@ -1,10 +1,11 @@
-// What the Now screen shows: the vault's system/now.json, read from GitHub.
-// The last copy is kept on the phone, so the screen still works with no signal.
+// What the Now screen and the Build tab show: the vault's system/now.json and system/build.json, read from GitHub.
+// The last copy of each is kept on the phone, so the screens still work with no signal.
 // Ticking something sends a "Done" line through the inbox; Claude ticks the real note at `process inbox`.
 import { getKey, readVaultFile } from './github.js'
 import { addCapture, sendWaiting } from './queue.js'
 
 const NOW_STORE = 'mivers.now'
+const BUILD_STORE = 'mivers.build'
 const PENDING_STORE = 'mivers.pendingDone'
 
 export function loadNow() {
@@ -41,13 +42,35 @@ export async function refreshNow() {
   const key = getKey()
   if (!key) return { needsKey: true }
   if (!navigator.onLine) return { offline: true }
-  const now = JSON.parse(await readVaultFile(key, 'system/now.json'))
+  const now = JSON.parse(
+    await readVaultFile(key, 'system/now.json', 'Your vault has no Now file yet. Ask Claude to refresh your page.'),
+  )
   localStorage.setItem(NOW_STORE, JSON.stringify(now))
   const ids = idsIn(now)
   const pending = loadPending()
   for (const id of Object.keys(pending)) if (!ids.has(id)) delete pending[id]
   savePending(pending)
   return { now, pending }
+}
+
+export function loadBuild() {
+  try {
+    return JSON.parse(localStorage.getItem(BUILD_STORE))
+  } catch {
+    return null
+  }
+}
+
+// Gets the newest Build file: what's built in Mivers (Law 13, Built means seen).
+export async function refreshBuild() {
+  const key = getKey()
+  if (!key) return { needsKey: true }
+  if (!navigator.onLine) return { offline: true }
+  const build = JSON.parse(
+    await readVaultFile(key, 'system/build.json', 'Your vault has no Build file yet. Ask Claude to refresh your page.'),
+  )
+  localStorage.setItem(BUILD_STORE, JSON.stringify(build))
+  return { build }
 }
 
 // Ticks (or unticks) an item: shown as done straight away, sent through the inbox.

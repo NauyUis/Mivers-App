@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.7",
+    "date": "2026-12-08",
+    "changes": [
+      "Build tab: what's built in Mivers, as a map, a timeline and what's next",
+      "Progress at the top: app parts, vault modules and skills"
+    ]
+  },
+  {
     "version": "0.6",
     "date": "2026-12-07",
     "changes": [

@@ -155,7 +155,7 @@ const out = {
   version: 1,
   updated: new Date().toISOString(),
   summary: {
-    app: { version: appNews[0]?.version.replace('app ', '') ?? '', live: count(appParts, 'live'), total: appParts.length },
+    app: { version: appNews[0]?.version.replace(/^app v/, '') ?? '', live: count(appParts, 'live'), total: appParts.length },
     modules: { live: count(modules, 'live'), building: count(modules, 'building'), total: modules.length },
     skills: { collected: collected.length, total: collected.length + wishes.length },
   },

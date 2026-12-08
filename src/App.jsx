@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Build from './screens/Build.jsx'
 import Capture from './screens/Capture.jsx'
 import Now from './screens/Now.jsx'
 import Settings from './screens/Settings.jsx'
@@ -28,6 +29,17 @@ function NowIcon() {
   )
 }
 
+function BuildIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="9" y="3" width="6" height="5" rx="1.2" />
+      <rect x="3" y="16" width="6" height="5" rx="1.2" />
+      <rect x="15" y="16" width="6" height="5" rx="1.2" />
+      <path d="M12 8v4M6 16v-4h12v4" />
+    </svg>
+  )
+}
+
 function CaptureIcon() {
   return (
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -39,6 +51,7 @@ function CaptureIcon() {
 
 const TABS = [
   { id: 'now', label: 'Now', Icon: NowIcon },
+  { id: 'build', label: 'Build', Icon: BuildIcon },
   { id: 'capture', label: 'Capture', Icon: CaptureIcon },
 ]
 
@@ -76,6 +89,7 @@ export default function App() {
 
       <main className="screen">
         {screen === 'now' && <Now onOpenSettings={openSettings} />}
+        {screen === 'build' && <Build onOpenSettings={openSettings} />}
         {screen === 'capture' && <Capture onOpenSettings={openSettings} />}
         {screen === 'settings' && <Settings />}
       </main>

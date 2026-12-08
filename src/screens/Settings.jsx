@@ -1,14 +1,8 @@
 import { useState } from 'react'
 import { VAULT_LABEL, getKey, removeKey, setKey, testConnection } from '../lib/github.js'
+import { shortDay } from '../lib/format.js'
 import { loadCaptures, sendWaiting } from '../lib/queue.js'
 import whatsNew from '../whats-new.json'
-
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-
-function shortDate(day) {
-  const [, m, d] = day.split('-').map(Number)
-  return `${d} ${MONTHS[m - 1]}`
-}
 
 export default function Settings() {
   const [key, setKeyText] = useState(getKey)
@@ -95,7 +89,7 @@ export default function Settings() {
           {whatsNew.slice(0, 5).map((entry) => (
             <li key={entry.version}>
               <span className="news-meta">
-                v{entry.version} · {shortDate(entry.date)}
+                v{entry.version} · {shortDay(entry.date)}
               </span>
               {entry.changes.map((change) => (
                 <span key={change} className="news-line">
